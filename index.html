@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b57">
+
+    <title>Teka Destinasi Malaysia</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<main class="app-container">
+
+    <!-- 1. LOGIN -->
+    <section id="loginScreen" class="screen">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=900" alt="Pemandangan Kuala Lumpur">
+        </div>
+
+        <div class="content">
+            <h1>Teka Destinasi Malaysia</h1>
+            <p>Kenali keindahan tempat menarik di Malaysia!</p>
+
+            <form id="loginForm">
+                <label>Nama Pengguna</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan nama pengguna" required>
+
+                <label>Kata Laluan</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan kata laluan" required>
+
+                <button type="submit">Log Masuk</button>
+            </form>
+
+            <p>Belum mempunyai akaun?</p>
+            <button type="button" id="showRegister" class="secondary-btn">Daftar Akaun</button>
+        </div>
+    </section>
+
+    <!-- 2. DAFTAR AKAUN -->
+    <section id="registerScreen" class="screen" hidden>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Pemandangan alam semula jadi">
+        </div>
+
+        <div class="content">
+            <h1>Daftar Akaun</h1>
+            <p>Sertai permainan Teka Destinasi Malaysia.</p>
+
+            <form id="registerForm">
+                <label>Nama Penuh</label>
+                <input type="text" id="registerFullname" placeholder="Masukkan nama penuh" required>
+
+                <label>Nama Pengguna</label>
+                <input type="text" id="registerUsername" placeholder="Cipta nama pengguna" required>
+
+                <label>Kata Laluan</label>
+                <input type="password" id="registerPassword" placeholder="Minimum 4 aksara" required>
+
+                <button type="submit">Daftar Sekarang</button>
+            </form>
+
+            <button type="button" id="showLogin" class="secondary-btn">Kembali ke Login</button>
+        </div>
+    </section>
+
+    <!-- 3. MENU UTAMA -->
+    <section id="menuScreen" class="screen" hidden>
+        <div class="content">
+            <h1>Selamat Datang!</h1>
+            <p id="welcomeMessage">Selamat datang ke Teka Destinasi Malaysia.</p>
+
+            <div class="menu-banner">
+                <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=900" alt="Kuala Lumpur">
+            </div>
+
+            <h2>Terokai Malaysia!</h2>
+            <p>Uji pengetahuan anda tentang destinasi menarik di Malaysia.</p>
+
+            <button type="button" id="startQuiz">🎮 Mula Kuiz</button>
+            <button type="button" id="showLeaderboard">🏆 Papan Markah</button>
+            <button type="button" id="logoutButton" class="secondary-btn">Log Keluar</button>
+        </div>
+    </section>
+
+    <!-- 4. KUIZ -->
+    <section id="quizScreen" class="screen" hidden>
+        <div class="content">
+            <h1>Teka Destinasi!</h1>
+            <p id="questionNumber">Soalan 1 daripada 10</p>
+
+            <div class="question-image">
+                <img id="questionPhoto" src="" alt="Gambar destinasi Malaysia">
+            </div>
+
+            <h2 id="questionText">Apakah nama destinasi ini?</h2>
+
+            <div id="answerOptions" class="answer-options"></div>
+
+            <p id="quizFeedback" role="status"></p>
+        </div>
+    </section>
+
+    <!-- 5. KEPUTUSAN -->
+    <section id="resultScreen" class="screen" hidden>
+        <div class="content">
+            <h1>Keputusan Kuiz</h1>
+            <div class="result-icon">🏆</div>
+            <p>Tahniah kerana menyelesaikan kuiz!</p>
+            <p>Markah anda:</p>
+            <h2 id="finalScore">0 / 10</h2>
+
+            <button type="button" id="playAgain">Cuba Lagi</button>
+            <button type="button" id="backToMenu" class="secondary-btn">Menu Utama</button>
+        </div>
+    </section>
+
+    <!-- 6. PAPAN MARKAH -->
+    <section id="leaderboardScreen" class="screen" hidden>
+        <div class="content">
+            <h1>🏆 Papan Markah</h1>
+            <p>Lihat pencapaian pemain.</p>
+
+            <div id="leaderboardList">
+                Belum ada rekod markah.
+            </div>
+
+            <button type="button" id="leaderboardBack" class="secondary-btn">Kembali ke Menu</button>
+        </div>
+    </section>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<dialog id="logoutDialog">
+    <h2>Log Keluar</h2>
+    <p>Anda pasti mahu log keluar?</p>
+    <button type="button" id="confirmLogout">Ya, Log Keluar</button>
+    <button type="button" id="cancelLogout" class="secondary-btn">Batal</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script type="module" src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => {
+                console.log("Service Worker berjaya didaftarkan!");
+            })
+            .catch((error) => {
+                console.error("Service Worker gagal:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>
